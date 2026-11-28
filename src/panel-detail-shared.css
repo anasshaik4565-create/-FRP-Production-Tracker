@@ -1,0 +1,11 @@
+/* Shared panel identity and weight layout for both planning views. */
+.container-panel-unit{font-size:13px;font-weight:700;display:inline-block;margin-left:4px}
+.container-panel-name{display:block;font-size:20px;font-weight:800;line-height:1.25;margin:5px 0 7px;color:var(--foreground)}
+.shared-panel-details{width:100%;min-width:220px;max-width:310px;line-height:1.4;color:var(--foreground)}
+.shared-panel-details.shared-panel-details.shared-panel-details .panel-meta{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,1fr);gap:4px 10px;align-items:center;margin:0;padding:8px 0;border-top:1px solid var(--border);font-size:14px;line-height:1.35}
+.shared-panel-details.shared-panel-details.shared-panel-details .panel-meta dt{font-weight:700;white-space:normal;color:var(--foreground)}
+.shared-panel-details.shared-panel-details.shared-panel-details .panel-meta dd{font-weight:700;margin:0;min-width:0;overflow-wrap:anywhere}
+.shared-panel-details.shared-panel-details.shared-panel-details .panel-meta input:not([type=checkbox]){box-sizing:border-box;width:100%;min-width:0;max-width:110px;height:36px;min-height:0;margin:0;padding:6px 10px;border:1px solid var(--border);border-radius:12px;font:inherit;font-weight:700;background:var(--card);color:var(--foreground)}
+.shared-panel-details.shared-panel-details.shared-panel-details .weight-comparison{padding:0;margin:0;font-size:13px;line-height:1.4;border:0}
+.shared-panel-details.shared-panel-details.shared-panel-details .weight-comparison .panel-meta{padding:7px 0}
+.shared-panel-details.shared-panel-details.shared-panel-details .weight-comparison strong{display:block;font-size:14px;font-weight:800;margin:0 0 2px}

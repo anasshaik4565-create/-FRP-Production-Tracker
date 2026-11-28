@@ -63,6 +63,7 @@ model SetPanel {
  masterId String
  master PanelMaster @relation(fields:[masterId],references:[id],onDelete:Cascade)
  actualWeight Decimal?
+ instancePanelId String?
  records PanelStageStatus[]
  @@unique([setId,masterId])
  @@index([masterId])
@@ -117,5 +118,7 @@ model ContainerItem {
  masterId String
  master PanelMaster @relation(fields:[masterId],references:[id],onDelete:Restrict)
  quantity Int
+ tracking Boolean @default(false)
+ records Json @default("{}")
  @@unique([planId,masterId])
 }

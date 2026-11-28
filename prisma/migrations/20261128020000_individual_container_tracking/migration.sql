@@ -1,0 +1,1 @@
+ALTER TABLE "ContainerItem" ADD COLUMN "tracking" BOOLEAN NOT NULL DEFAULT false, ADD COLUMN "records" JSONB NOT NULL DEFAULT '{}';
