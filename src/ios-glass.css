@@ -21,3 +21,21 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]),textarea,select:n
 @media(min-width:851px){.layout>aside{top:12px;margin:12px 0 12px 12px;height:calc(100dvh - 24px);flex-basis:246px}.layout>main{padding:18px 22px}.signin-top{margin:12px}.layout.mes-collapsed>aside{flex-basis:64px}}
 @media(max-width:850px){.layout>main{padding:12px 10px calc(108px + env(safe-area-inset-bottom))}.layout header{padding:12px 14px}.mobile-header{border-radius:0 0 20px 20px}.mobile-nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:26px}.mobile-nav button{color:var(--sidebar-foreground);border-radius:18px}.layout>aside.mobile-open{border-radius:0 24px 24px 0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article{min-height:95px;padding:12px}.signin-page .signin-card{padding:20px}.signin-top{border-radius:0 0 20px 20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cards article:hover,.set-modern article.set-card:hover{transform:none!important}}
+
+/* Mobile performance: keep the iOS palette and layout, avoid costly compositing. */
+@media (max-width:850px), (hover:none) and (pointer:coarse) {
+  :root:root { --glass:var(--card); --glass-edge:var(--border); --shadow-card:0 2px 6px #0000000c; }
+  :root:root.dark { --glass:var(--card); --glass-edge:var(--border); --shadow-card:0 2px 6px #00000030; }
+  html,body,.signin-page,.dark body,.dark .signin-page { background:var(--background); background-attachment:scroll; scroll-behavior:auto!important; }
+  *,*::before,*::after { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; scroll-behavior:auto!important; }
+  .layout>aside,.layout header,.signin-top,.signin-page .signin-card,.mobile-nav,.mobile-header { background:var(--card); box-shadow:var(--shadow-card)!important; }
+  article,.advanced-filters,.analytics-stage,.cp article,.set-glass article,.dark .set-glass article,.set-modern article.set-card,.dark .set-modern article.set-card,.trio-ai .trio-history,.trio-ai .trio-work,.trio-ai .trio-message.assistant { box-shadow:var(--shadow-card)!important; }
+  .set-glass.set-modern,.dark .set-glass.set-modern { background:transparent!important; }
+  .cards article,.set-modern article.set-card,.set-modern article.set-card:hover,.cards article:hover { transform:none!important; transition:none!important; }
+  .set-modern .set-ring { filter:none!important; }
+  .set-modern .set-ring-value { animation:none!important; }
+  button, .set-modern .set-card details>summary { transition:none!important; }
+  button:active:not(:disabled) { transform:none!important; }
+  .overlay,.center-dialog::backdrop { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+  .trio-orb { box-shadow:none!important; }
+}
