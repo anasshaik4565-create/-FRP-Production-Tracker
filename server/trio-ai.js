@@ -1,3 +1,4 @@
+import {normalizeQuestion,technical,knowledge} from './trio-language.js';
 import { arithmetic, compareGroups } from './trio-math.js';
 import { enhanceAnswer } from './trio-providers.js';
 // Read-only, deterministic production assistant. No model or external API.
@@ -33,7 +34,9 @@ async function localAnswer(db,question,previous={}){
 }
 
 export async function answerProduction(db,question,previous={}) {
+ question=normalizeQuestion(question);
  const math=arithmetic(question);if(math!==null)return {text:math,context:previous};
+ if(technical(question)){const result={text:knowledge(question),context:previous,general:true};return enhanceAnswer(question,result);}
  const result=await localAnswer(db,question,previous);
  const answer=result.calculated||(result.context?.weightQuery&&result.weightDetails!==undefined)?result:await enhanceAnswer(question,result);
  const wantsTable=/\b(?:table|tables|tabular|spreadsheet)\b/i.test(question)&&!/\b(?:no|without|avoid|not in|do not use|don't use)\s+(?:a\s+|any\s+)?(?:table|tables|tabular)\b/i.test(question);
