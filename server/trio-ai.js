@@ -32,5 +32,8 @@ async function localAnswer(db,question,previous={}){
 
 export async function answerProduction(db,question,previous={}) {
  const result=await localAnswer(db,question,previous);
- return enhanceAnswer(question,result);
+ const answer=await enhanceAnswer(question,result);
+ const wantsTable=/\b(?:table|tables|tabular|spreadsheet)\b/i.test(question)&&!/\b(?:no|without|avoid|not in|do not use|don't use)\s+(?:a\s+|any\s+)?(?:table|tables|tabular)\b/i.test(question);
+ const prose=(result.tables||[]).flatMap(t=>t.rows.map(r=>t.title==='Production breakdown'?`${r[0]}: ${r[2]} of ${r[1]} panels completed; ${r[3]} activities completed (${r[4]}).`:t.headers.map((h,i)=>`${h}: ${r[i]}`).join('; ')+'.')).join('\n');
+ return {...answer,scope:result.tables?.[0]?.rows?.length===1?result.tables[0].rows[0][0]:undefined,detailText:prose,tables:wantsTable?result.tables:undefined};
 }
