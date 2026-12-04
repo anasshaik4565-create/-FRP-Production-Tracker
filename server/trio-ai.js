@@ -1,10 +1,11 @@
+import { enhanceAnswer } from './trio-providers.js';
 // Read-only, deterministic production assistant. No model or external API.
 const norm=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const has=(q,s)=>!!norm(s)&&(' '+q+' ').includes(' '+norm(s)+' ');
 const pct=(a,b)=>b?(100*a/b).toFixed(2)+'%':'N/A';
 const kg=x=>x.toFixed(2)+' kg';
 const numeric=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x));
-export async function answerProduction(db,question,previous={}){
+async function localAnswer(db,question,previous={}){
  const q=norm(question); const follow=/^(and |what about |how about |also |now |same |compare |painting$|lamination$)/.test(q); const ctx=follow?{...previous}:{};
  const catalog=await db.project.findMany({select:{id:true,name:true,code:true,categories:{select:{id:true,name:true,stages:{select:{id:true,name:true}},panels:{select:{id:true,panelName:true}},containerPlans:{select:{id:true,number:true}},sets:{select:{number:true,containerPlanId:true}}}}}});
  const matches=catalog.filter(p=>has(q,p.name)||has(q,p.code)); if(matches.length)ctx.projects=matches.map(p=>p.id);
@@ -27,4 +28,9 @@ export async function answerProduction(db,question,previous={}){
  const weight=/weight|deviation|overweight|underweight/.test(q);const text=total.panels?`Production summary\n${total.panels} panels; ${total.complete} fully completed within selected stages.\n${total.done}/${total.total} activities completed (${pct(total.done,total.total)}).\n${total.wip} WIP; ${total.pending} pending/not started; ${total.overdue} overdue.\nQC approved: ${total.approved}/${total.total} (${pct(total.approved,total.total)}); QC hold: ${total.hold}.`:'No matching panel records found.';
  const weightText=weight?`\nTarget weight: ${kg(total.target)} (${total.targets}/${total.panels} recorded).\nActual weight: ${kg(total.actual)} (${total.weights}/${total.panels} recorded).\nDeviation: ${total.panels&&total.weights===total.panels&&total.targets===total.panels?kg(total.actual-total.target)+' ('+(total.target?((total.actual-total.target)/total.target*100).toFixed(2)+'%':'N/A')+')':'Unavailable until all weights are entered.'}`:'';
  const tables=[{title:'Production breakdown',headers:['Scope','Panels','Completed panels','Activities','Progress'],rows:[...groups].slice(0,100).map(([k,g])=>[k,g.panels,g.complete,g.done+'/'+g.total,pct(g.done,g.total)])}];if(details.length)tables.push({title:'Matching activities (up to 100)',headers:['Scope','Panel','Stage','Status','QC'],rows:details});if(/dispatch|ready|shipment/.test(q))tables.push({title:'Container dispatch',headers:['Scope','Container','Status','Planned','Actual'],rows:dispatch.filter(x=>!/ready/.test(q)||x[2]==='Ready').slice(0,100)});return {text:text+weightText,tables,context:ctx};
+}
+
+export async function answerProduction(db,question,previous={}) {
+ const result=await localAnswer(db,question,previous);
+ return enhanceAnswer(question,result);
 }
